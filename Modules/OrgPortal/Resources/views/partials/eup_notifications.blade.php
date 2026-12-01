@@ -99,15 +99,15 @@
     var readAllUrl     = '{{ route("orgportal.portal.notifications.read-all", ["mailbox_id" => $mailbox_id]) }}';
     var readBaseUrl    = '{{ rtrim(route("orgportal.portal.notifications.index", ["mailbox_id" => $mailbox_id]), "/") }}';
     var csrfToken      = '{{ csrf_token() }}';
-    var labelToday     = '{{ __("orgportal::messages.notif_today") }}';
-    var labelYesterday = '{{ __("orgportal::messages.notif_yesterday") }}';
-    var labelNoNotif   = '{{ __("orgportal::messages.no_notifications") }}';
-    var labelNotif     = '{{ __("orgportal::messages.notifications") }}';
-    var labelMarkAll   = '{{ __("orgportal::messages.notif_mark_all_read") }}';
+    var labelToday     = @json(__('orgportal::messages.notif_today'));
+    var labelYesterday = @json(__('orgportal::messages.notif_yesterday'));
+    var labelNoNotif   = @json(__('orgportal::messages.no_notifications'));
+    var labelNotif     = @json(__('orgportal::messages.notifications'));
+    var labelMarkAll   = @json(__('orgportal::messages.notif_mark_all_read'));
     var typeLabels     = {
-        'new_ticket':     '{{ __("orgportal::messages.notif_new_ticket") }}',
-        'new_reply':      '{{ __("orgportal::messages.notif_new_reply") }}',
-        'customer_reply': '{{ __("orgportal::messages.notif_customer_reply") }}',
+        'new_ticket':     @json(__('orgportal::messages.notif_new_ticket')),
+        'new_reply':      @json(__('orgportal::messages.notif_new_reply')),
+        'customer_reply': @json(__('orgportal::messages.notif_customer_reply')),
     };
 
     window.addEventListener('load', function () {
