@@ -20,7 +20,7 @@
     link.href    = '{{ url('orgportal/admin/api-docs') }}';
     link.target  = '_blank';
     link.rel     = 'noopener';
-    link.textContent = '{{ __('orgportal::messages.api_docs_link') }}';
+    link.textContent = @json(__('orgportal::messages.api_docs_link'));
     var sep = document.createTextNode(' | ');
     existing.parentNode.insertBefore(sep, existing.nextSibling);
     existing.parentNode.insertBefore(link, sep.nextSibling);
