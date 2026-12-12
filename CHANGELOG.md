@@ -4,6 +4,14 @@ All notable changes to OrgPortal are documented here.
 
 ---
 
+## [2.0.20] — 2026-12-12
+
+### The notification bell of the customer portal — FreeScout 1.8.255 and newer
+
+The portal header of FreeScout 1.8.255 is light, and the white bell of OrgPortal was almost invisible on it. The bell now uses the same icon as the agents' one and the colour of the header, stands on the line of the menu, and its notification panel follows a dark theme. On older FreeScout versions the header looks as before, with FreeScout's own bell icon.
+
+---
+
 ## [2.0.19] — 2026-12-12
 
 ### Dark theme support — starting with OrgPortal 2.0.19, for FreeScout 1.8.255 and newer

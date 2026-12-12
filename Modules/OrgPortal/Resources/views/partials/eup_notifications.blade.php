@@ -3,11 +3,12 @@
 #orgportal-notif-wrap { position:relative; }
 #orgportal-notif-wrap > a {
     display:flex; align-items:center; justify-content:center;
-    padding:15px 12px; color:#fff; position:relative;
+    padding-left:12px; padding-right:12px; color:var(--fs-nav-icon, #fff); position:relative;
 }
-#orgportal-notif-wrap > a:hover { color:#fff; opacity:.85; }
+#orgportal-notif-wrap > a:hover { color:var(--fs-nav-icon, #fff); opacity:.85; }
+#orgportal-notif-wrap > a > .glyphicon-bell { font-size:18px; top:0; }
 #orgportal-notif-badge {
-    position:absolute; top:8px; right:4px;
+    position:absolute; top:calc(50% - 19px); right:-4px;
     background:#e74c3c; color:#fff;
     font-size:10px; font-weight:700;
     min-width:16px; height:16px; border-radius:8px;
@@ -91,6 +92,14 @@
 #orgportal-notif-wrap.orgportal-notif-mobile #orgportal-notif-panel {
     position:fixed; top:50px; right:8px; left:8px; width:auto;
 }
+/* The core's dark theme */
+.dm #orgportal-notif-panel { background:var(--fs-surface); border-color:var(--fs-border); color:var(--fs-text); }
+.dm #orgportal-notif-panel .notif-header, .dm .notif-item { border-color:var(--fs-border); }
+.dm #orgportal-notif-panel .notif-header a { color:var(--fs-link); }
+.dm .notif-date-group { background:var(--fs-surface-alt); border-color:var(--fs-border); color:var(--fs-text-muted); }
+.dm .notif-item:hover { background:var(--fs-hover); }
+.dm .notif-item .notif-title { color:var(--fs-text); }
+.dm .notif-item .notif-preview, .dm .notif-item .notif-time, .dm #orgportal-notif-panel .notif-empty { color:var(--fs-text-muted); }
 </style>
 <script{!! \Helper::cspNonceAttr() !!}>
 (function () {
@@ -123,9 +132,8 @@
         bellLink.href = '#';
         bellLink.setAttribute('aria-label', labelNotif);
         bellLink.innerHTML =
-            '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
-            '<path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 00-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>' +
-            '</svg>' +
+            // the icon of the agents' bell: the core's stylesheet draws it in the style of its version
+            '<i class="glyphicon glyphicon-bell" aria-hidden="true"></i>' +
             '<span id="orgportal-notif-badge"></span>';
 
         var badge = null;
