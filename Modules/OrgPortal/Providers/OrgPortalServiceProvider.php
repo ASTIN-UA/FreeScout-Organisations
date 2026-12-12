@@ -44,6 +44,13 @@ class OrgPortalServiceProvider extends ServiceProvider
             require __DIR__ . '/../Http/routes.php';
         }
 
+        // The core's dark theme. Linked on its own, not through 'stylesheets':
+        // the minifier drops var(), and these rules live on the core's variables.
+        \Eventy::addAction('layout.head', function () {
+            $stamp = @filemtime(__DIR__ . '/../Public/css/dark.css');
+            echo '<link rel="stylesheet" href="' . \Module::getPublicPath(ORGPORTAL_MODULE) . '/css/dark.css?v=' . $stamp . '">';
+        });
+
         // Enqueue module CSS via the standard stylesheets filter
         \Eventy::addFilter('stylesheets', function ($styles) {
             $styles[] = \Module::getPublicPath(ORGPORTAL_MODULE) . '/css/module.css';

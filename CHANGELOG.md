@@ -4,6 +4,16 @@ All notable changes to OrgPortal are documented here.
 
 ---
 
+## [2.0.19] — 2026-12-12
+
+### Dark theme support — starting with OrgPortal 2.0.19, for FreeScout 1.8.255 and newer
+
+FreeScout 1.8.255 has a built-in dark theme. The OrgPortal pages that agents and administrators see now follow it: the settings tabs, the mailbox settings, the notification template editor, the organization field of the customer card, the organization block of the sidebar and the organization filter of the Kanban board. Switching Light / Dark takes effect without reloading the page.
+
+Nothing changes in the light theme, on older FreeScout versions, or in the customer portal.
+
+---
+
 ## [2.0.18] — 2026-11-25
 
 ### Bug Fixes — the organization field of the customer card
