@@ -133,7 +133,7 @@
         var counter = document.createElement('span');
         counter.className = 'kn-filter-counter';
 
-        a.appendChild(document.createTextNode('{{ __("orgportal::messages.kanban_filter_org") }} '));
+        a.appendChild(document.createTextNode(@json(__('orgportal::messages.kanban_filter_org') . ' ')));
         a.appendChild(counter);
 
         li.appendChild(a);

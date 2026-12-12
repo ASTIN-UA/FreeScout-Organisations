@@ -27,8 +27,8 @@ window.addEventListener('load', function () {
 
     // Insert before last nav item (user dropdown / login link)
     var anchor = nav.lastElementChild;
-    nav.insertBefore(makeItem(settingsUrl,  '{{ __("orgportal::messages.org_settings_nav") }}', isSettingsActive), anchor);
-    nav.insertBefore(makeItem(companyUrl,   '{{ __("orgportal::messages.company_tickets") }}',  isCompanyActive), anchor);
+    nav.insertBefore(makeItem(settingsUrl,  @json(__('orgportal::messages.org_settings_nav')), isSettingsActive), anchor);
+    nav.insertBefore(makeItem(companyUrl,   @json(__('orgportal::messages.company_tickets')),  isCompanyActive), anchor);
 })();
 });
 </script>
