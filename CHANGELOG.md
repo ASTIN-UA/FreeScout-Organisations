@@ -4,6 +4,16 @@ All notable changes to OrgPortal are documented here.
 
 ---
 
+## [2.0.21] — 2026-12-12
+
+### Texts with apostrophes and quotes are shown as written
+
+Menu items of the customer portal, the notification bell, the Kanban organization filter and the API documentation link showed `&#039;` instead of an apostrophe (for example "Tickets de l&#039;entreprise" in French). Thanks to @yguerdat for the report and the fix.
+
+The start of a message in the notification bell is now plain text: without `&nbsp;`, `&quot;` and other HTML codes, and without the styles of an email. A tag name with `<` or `&` is shown as written in the organization form.
+
+---
+
 ## [2.0.20] — 2026-12-12
 
 ### The notification bell of the customer portal — FreeScout 1.8.255 and newer

@@ -58,14 +58,12 @@ class OrgPortalNotificationController extends Controller
                         $cust = \App\Customer::find($thread->created_by_customer_id);
                         $actorName = $cust ? $cust->getFullName() : '';
                     }
-                    // Plain text preview (strip tags, limit 80 chars)
-                    $preview = strip_tags($thread->body ?? '');
-                    $preview = mb_strlen($preview) > 80 ? mb_substr($preview, 0, 80) . '…' : $preview;
+                    $preview = $this->plainPreview($thread->body ?? '');
                 } else {
                     $preview = '';
                 }
             } else {
-                $preview = strip_tags($conv->subject ?? '');
+                $preview = $conv->subject ?? '';
             }
 
             // Date group label
@@ -84,8 +82,9 @@ class OrgPortalNotificationController extends Controller
                 'conversation_id' => $n->conversation_id,
                 'subject'         => e($conv->subject ?? ''),
                 'number'          => $conv->number ?? '',
-                'actor_name'      => e($actorName),
-                'preview'         => e($preview),
+                // Not escaped: the bell shows both with textContent.
+                'actor_name'      => $actorName,
+                'preview'         => $preview,
                 'date_group'      => $dateGroup,
                 'time'            => $n->created_at ? $n->created_at->format('H:i') : '',
                 'url'             => $url,
@@ -167,5 +166,17 @@ class OrgPortalNotificationController extends Controller
             ->where('mailbox_id', $conversation->mailbox_id)
             ->whereKey($conversation->id)
             ->exists();
+    }
+
+    /**
+     * The start of a message as plain text: no tags, no HTML entities.
+     */
+    private function plainPreview(string $body): string
+    {
+        $text = \Helper::textPreview($body, mb_strlen($body));
+        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $text) ?? $text);
+
+        return mb_strlen($text) > 80 ? mb_substr($text, 0, 80) . '…' : $text;
     }
 }

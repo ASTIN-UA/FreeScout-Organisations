@@ -252,7 +252,13 @@
                 var typeLabel = typeLabels[n.type] || n.type;
                 var title = document.createElement('div');
                 title.className = 'notif-title';
-                title.innerHTML = '<strong>' + n.actor_name + '</strong> ' + typeLabel + ' <strong>#' + n.number + '</strong>';
+                var actor = document.createElement('strong');
+                actor.textContent = n.actor_name;
+                var number = document.createElement('strong');
+                number.textContent = '#' + n.number;
+                title.appendChild(actor);
+                title.appendChild(document.createTextNode(' ' + typeLabel + ' '));
+                title.appendChild(number);
 
                 var preview = document.createElement('div');
                 preview.className = 'notif-preview';

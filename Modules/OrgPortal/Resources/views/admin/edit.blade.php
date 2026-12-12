@@ -498,9 +498,10 @@
         span.className = 'label label-default org-tag-chip';
         span.setAttribute('data-id', tag.id);
         span.style.cssText = 'font-size:13px;padding:4px 8px;cursor:default;display:inline-flex;align-items:center;gap:4px;';
-        span.innerHTML = tag.name +
+        span.innerHTML =
             '<input type="hidden" name="tag_ids[]" value="' + tag.id + '">' +
             '<span class="org-tag-remove" style="cursor:pointer;opacity:.7;margin-left:2px;" title="×">×</span>';
+        span.insertBefore(document.createTextNode(tag.name), span.firstChild);
         chips.appendChild(span);
     }
 
