@@ -15,3 +15,19 @@
 .dm select.orgportal-macro-subject, .dm select.orgportal-macro-body { background: var(--fs-surface-alt) !important; border-color: var(--fs-border) !important; color: var(--fs-text) !important; }
 .dm div[style*="color:#555"] { color: var(--fs-text-soft) !important; }
 .dm #orgportal-kn-list .orgportal-kn-org-row label.checkbox:hover { background: var(--fs-hover); }
+
+/* Customer portal: messages on a company ticket page. Their light backgrounds are written inline. */
+.dm .eup-thread-customer { background: var(--fs-surface-alt) !important; border-left-color: var(--fs-border-strong) !important; }
+.dm .eup-thread-agent { background: rgba(91,155,213,.14) !important; }
+.dm .eup-thread > div[style*="color:#777"] { color: var(--fs-text-muted) !important; }
+
+/* Customer portal: company tickets as cards on a phone. */
+.dm .otm-card { background: var(--fs-surface); border-color: var(--fs-border); }
+.dm .otm-card:hover { background: var(--fs-hover); }
+.dm .otm-card.otm-unread { border-left-color: var(--fs-accent); }
+.dm .otm-subject { color: var(--fs-text); }
+.dm .otm-num, .dm .otm-author, .dm .otm-meta-left, .dm .otm-meta-right { color: var(--fs-text-muted); }
+.dm .otm-author-link { color: var(--fs-link); }
+/* A message with its own colours (pasted text, an e-mail) stays on a light card, with dark links. */
+.dm .eup-thread-body:has([style*="color"], [style*="background"], [bgcolor], font[color], style) { background: #fff; color: #333; padding: 8px 10px; border-radius: 4px; }
+.dm .eup-thread-body:has([style*="color"], [style*="background"], [bgcolor], font[color], style) a:not([style*="color"]) { color: #1d4ed8; }

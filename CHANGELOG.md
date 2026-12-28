@@ -10,6 +10,10 @@ All notable changes to OrgPortal are documented here.
 
 End-User Portal 1.0.124 changed the attachment id it sends from the upload form. Files added to a reply on the organization ticket page were dropped without an error, and the message was still marked as having attachments. Older portal versions keep working.
 
+### Dark theme: company tickets are readable
+
+Messages on the organization ticket page kept their light background with light text. They, and the company ticket cards on a phone, now follow the dark theme.
+
 ---
 
 ## [2.0.21] — 2026-12-12
