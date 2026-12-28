@@ -4,7 +4,9 @@ All notable changes to OrgPortal are documented here.
 
 ---
 
-## [Unreleased]
+## [2.0.22] — 2026-12-28
+
+Needed for End-User Portal 1.0.124 and newer (files in replies) and for FreeScout 1.8.255 and newer with the dark theme.
 
 ### Files in a manager's reply on End-User Portal 1.0.124
 
