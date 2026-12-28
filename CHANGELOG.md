@@ -4,6 +4,14 @@ All notable changes to OrgPortal are documented here.
 
 ---
 
+## [Unreleased]
+
+### Files in a manager's reply on End-User Portal 1.0.124
+
+End-User Portal 1.0.124 changed the attachment id it sends from the upload form. Files added to a reply on the organization ticket page were dropped without an error, and the message was still marked as having attachments. Older portal versions keep working.
+
+---
+
 ## [2.0.21] — 2026-12-12
 
 ### Texts with apostrophes and quotes are shown as written

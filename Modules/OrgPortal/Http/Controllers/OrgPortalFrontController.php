@@ -440,7 +440,16 @@ class OrgPortalFrontController extends Controller
         $ids = [];
         foreach ($list as $encrypted) {
             $id = \Helper::decrypt($encrypted);
-            if ($id !== $encrypted) {
+            if ($id === $encrypted) {
+                continue;
+            }
+            // End-User Portal 1.0.124+ tags attachment ids as "att:<id>";
+            // older versions encrypt the bare id.
+            $id = (string) $id;
+            if (strpos($id, 'att:') === 0) {
+                $id = substr($id, 4);
+            }
+            if (ctype_digit($id)) {
                 $ids[] = (int) $id;
             }
         }
